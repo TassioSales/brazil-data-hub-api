@@ -1,0 +1,638 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Brazil Data Hub API",
+    "description": "Unified REST API for Brazilian company intelligence (CNPJ & QSA), Central Bank macro & FX indicators (SELIC, IPCA, CDI, PTAX), FIPE vehicle brands, Brazilian bank directory, IBGE states & municipalities, national holidays, and live PNCP public procurement tenders.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "summary": "API Overview & Endpoint Catalog",
+        "description": "Return service metadata and available endpoint paths.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "summary": "Health Check",
+        "description": "Return service health and whether RapidAPI proxy authentication is enabled.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cnpj/{cnpj}": {
+      "get": {
+        "tags": [
+          "Company & Vehicle Data"
+        ],
+        "summary": "Lookup Brazilian CNPJ Company & QSA Partners",
+        "description": "Fetch Receita Federal registration details and QSA partner list for one CNPJ.",
+        "operationId": "lookup_cnpj_v1_cnpj__cnpj__get",
+        "parameters": [
+          {
+            "name": "cnpj",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Brazilian CNPJ (14 digits, punctuation optional).",
+              "title": "Cnpj"
+            },
+            "description": "Brazilian CNPJ (14 digits, punctuation optional)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Lookup Cnpj V1 Cnpj  Cnpj  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cnpj/batch": {
+      "post": {
+        "tags": [
+          "Company & Vehicle Data"
+        ],
+        "summary": "Batch Lookup Multiple Brazilian CNPJs",
+        "description": "Fetch normalized Receita Federal records for up to 10 CNPJs in one call.",
+        "operationId": "lookup_cnpj_batch_v1_cnpj_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchCnpjRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Lookup Cnpj Batch V1 Cnpj Batch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fipe/brands/{vehicle_type}": {
+      "get": {
+        "tags": [
+          "Company & Vehicle Data"
+        ],
+        "summary": "List FIPE Vehicle Brands",
+        "description": "Return official FIPE brands for cars, motorcycles, or trucks (cached 24h).",
+        "operationId": "fipe_brands_v1_fipe_brands__vehicle_type__get",
+        "parameters": [
+          {
+            "name": "vehicle_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Vehicle type: one of 'carros', 'motos', or 'caminhoes'.",
+              "title": "Vehicle Type"
+            },
+            "description": "Vehicle type: one of 'carros', 'motos', or 'caminhoes'."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Fipe Brands V1 Fipe Brands  Vehicle Type  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/banks": {
+      "get": {
+        "tags": [
+          "Company & Vehicle Data"
+        ],
+        "summary": "Brazilian Banks Directory (ISPB & COMPE)",
+        "description": "Return Brazilian banks with ISPB and COMPE codes (cached 24h).",
+        "operationId": "banks_directory_v1_banks_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "description": "Maximum number of banks to return (1-500).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Maximum number of banks to return (1-500)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Banks Directory V1 Banks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bcb/indicators": {
+      "get": {
+        "tags": [
+          "Macroeconomic & FX"
+        ],
+        "summary": "Central Bank of Brazil (BCB) Macro & FX Indicators",
+        "description": "Fetch normalized BCB SGS macro and PTAX FX series (cached 15m).",
+        "operationId": "bcb_indicators_v1_bcb_indicators_get",
+        "parameters": [
+          {
+            "name": "series",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated indicator keys. Supported: SELIC, IPCA, CDI, USD_PTAX, EUR_PTAX, IGPM.",
+              "default": "SELIC,IPCA,CDI,USD_PTAX,EUR_PTAX,IGPM",
+              "title": "Series"
+            },
+            "description": "Comma-separated indicator keys. Supported: SELIC, IPCA, CDI, USD_PTAX, EUR_PTAX, IGPM."
+          },
+          {
+            "name": "last_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 60,
+              "minimum": 2,
+              "description": "Number of latest observations per series.",
+              "default": 12,
+              "title": "Last N"
+            },
+            "description": "Number of latest observations per series."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Bcb Indicators V1 Bcb Indicators Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ibge/states": {
+      "get": {
+        "tags": [
+          "Geography & Calendar"
+        ],
+        "summary": "List All 27 Brazilian States (IBGE)",
+        "description": "Fetch all Brazilian states (UFs) and macro-regions from IBGE (cached 24h).",
+        "operationId": "ibge_states_v1_ibge_states_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Ibge States V1 Ibge States Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ibge/municipalities/{uf}": {
+      "get": {
+        "tags": [
+          "Geography & Calendar"
+        ],
+        "summary": "List Brazilian Municipalities by State (IBGE)",
+        "description": "Fetch official IBGE municipalities for a 2-letter UF (cached 24h).",
+        "operationId": "ibge_municipalities_v1_ibge_municipalities__uf__get",
+        "parameters": [
+          {
+            "name": "uf",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "2-letter Brazilian state code (e.g., SP, DF, RJ).",
+              "title": "Uf"
+            },
+            "description": "2-letter Brazilian state code (e.g., SP, DF, RJ)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Ibge Municipalities V1 Ibge Municipalities  Uf  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/holidays/{year}": {
+      "get": {
+        "tags": [
+          "Geography & Calendar"
+        ],
+        "summary": "Brazilian National Holidays by Year",
+        "description": "Return Brazilian national holidays for a given year (cached 24h).",
+        "operationId": "national_holidays_v1_holidays__year__get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2000,
+              "description": "4-digit calendar year (2000-2100).",
+              "title": "Year"
+            },
+            "description": "4-digit calendar year (2000-2100)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response National Holidays V1 Holidays  Year  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pncp/tenders": {
+      "get": {
+        "tags": [
+          "Public Procurement"
+        ],
+        "summary": "Brazilian Public Procurement Tenders (PNCP)",
+        "description": "Fetch, filter, classify, and score active public tenders from PNCP.",
+        "operationId": "pncp_tenders_v1_pncp_tenders_get",
+        "parameters": [
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 7,
+              "minimum": 1,
+              "description": "Lookback window in days (1-7).",
+              "default": 2,
+              "title": "Days Back"
+            },
+            "description": "Lookback window in days (1-7)."
+          },
+          {
+            "name": "max_pages_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5,
+              "minimum": 1,
+              "description": "Max pages per modality/day (1-5).",
+              "default": 2,
+              "title": "Max Pages Per Day"
+            },
+            "description": "Max pages per modality/day (1-5)."
+          },
+          {
+            "name": "uf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional comma-separated state filters (e.g., DF,SP).",
+              "title": "Uf"
+            },
+            "description": "Optional comma-separated state filters (e.g., DF,SP)."
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional comma-separated keywords in tender description.",
+              "title": "Keyword"
+            },
+            "description": "Optional comma-separated keywords in tender description."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional comma-separated sector categories (e.g., 'TI & Software,Dados & IA').",
+              "title": "Category"
+            },
+            "description": "Optional comma-separated sector categories (e.g., 'TI & Software,Dados & IA')."
+          },
+          {
+            "name": "min_value_brl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "description": "Minimum estimated tender value in BRL.",
+              "default": 0.0,
+              "title": "Min Value Brl"
+            },
+            "description": "Minimum estimated tender value in BRL."
+          },
+          {
+            "name": "max_items",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Maximum number of scored tenders returned.",
+              "default": 50,
+              "title": "Max Items"
+            },
+            "description": "Maximum number of scored tenders returned."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Pncp Tenders V1 Pncp Tenders Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchCnpjRequest": {
+        "properties": {
+          "cnpjs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Cnpjs",
+            "description": "List of 1 to 10 Brazilian CNPJs (formatted or 14 raw digits).",
+            "examples": [
+              [
+                "00000000000191",
+                "33000167000101"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "cnpjs"
+        ],
+        "title": "BatchCnpjRequest",
+        "description": "Request body for batch CNPJ lookups."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
