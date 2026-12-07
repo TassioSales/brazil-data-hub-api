@@ -1,6 +1,9 @@
 # Brazil Data Hub API
 
-Unified FastAPI microservice consolidating official Brazilian public data feeds into clean, normalized JSON endpoints — ready for free serverless/container hosting (Vercel or Render) and monetization on **RapidAPI Hub**.
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI_Hub-Subscribe_Now-0055DA?style=for-the-badge&logo=rapidapi&logoColor=white)](https://rapidapi.com/TassioSales-L3Mb6RmjY/api/brazil-data-hub)
+[![Live API](https://img.shields.io/badge/Vercel-Live_Swagger_Docs-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://brazil-data-hub-api.vercel.app/docs)
+
+Unified FastAPI microservice consolidating official Brazilian public data feeds into clean, normalized JSON endpoints — live on **Vercel** (`https://brazil-data-hub-api.vercel.app`) and available on [**RapidAPI Hub**](https://rapidapi.com/TassioSales-L3Mb6RmjY/api/brazil-data-hub).
 
 ## Endpoints
 

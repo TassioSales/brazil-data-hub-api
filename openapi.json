@@ -1,5 +1,5 @@
 {
-  "openapi": "3.1.0",
+  "openapi": "3.0.3",
   "info": {
     "title": "Brazil Data Hub API",
     "description": "Unified REST API for Brazilian company intelligence (CNPJ & QSA), Central Bank macro & FX indicators (SELIC, IPCA, CDI, PTAX), FIPE vehicle brands, Brazilian bank directory, IBGE states & municipalities, national holidays, and live PNCP public procurement tenders.",
@@ -634,5 +634,11 @@
         "title": "ValidationError"
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "url": "https://brazil-data-hub-api.vercel.app",
+      "description": "Production (Vercel)"
+    }
+  ]
 }
